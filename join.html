@@ -14,6 +14,10 @@ h2{font-size:1rem;margin:22px 0 4px;color:var(--accent)}
 .muted,small{color:var(--muted)}
 a{color:var(--accent)}
 nav{max-width:640px;margin:0 auto 12px}
+.btn{box-sizing:border-box;display:block;text-align:center;padding:14px;border-radius:14px;font-weight:800;text-decoration:none;margin:10px 0;border:0;width:100%;font-size:1rem;cursor:pointer}
+.btn.main{background:var(--accent);color:#111}
+.btn.sub{background:#222831;color:var(--ink)}
+.stores{display:flex;gap:10px}.stores .btn{flex:1}
 .code{font:800 44px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--accent);text-align:center;margin:18px 0 6px}
 ol{padding-left:1.3em}
 </style>
@@ -24,6 +28,10 @@ ol{padding-left:1.3em}
   <p class="muted">朋友邀請你加入位置分享房間</p>
   <div class="code" id="room">——</div>
   <p class="muted" style="text-align:center;margin-top:0">房間代碼</p>
+  <a class="btn main" id="openApp" href="shotgun://join">打開 Shotgun 加入房間</a>
+  <button class="btn sub" id="copy">複製房間代碼</button>
+  <div class="stores"><a class="btn sub" href="https://apps.apple.com/tw/app/id6845903808">App Store</a><a class="btn sub" href="https://play.google.com/store/apps/details?id=tw.speedcam.app">Google Play</a></div>
+  <p><small>已經裝了 App：新版點邀請連結會直接打開 App 進房間；在 LINE、IG 裡打開的話按上面黃色按鈕。舊版 App 請照下面步驟輸入代碼。</small></p>
   <h2>怎麼加入</h2>
   <ol>
     <li>在 App Store（iPhone）或 Google Play（Android）搜尋「Shotgun 測速提醒」並安裝。</li>
@@ -36,6 +44,14 @@ ol{padding-left:1.3em}
 <script>
   var r = (new URLSearchParams(location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
   if (r) document.getElementById('room').textContent = r;
+  var android = /Android/i.test(navigator.userAgent);
+  // Android 用 intent:// 網址：沒裝 App 會自動帶去 Google Play
+  document.getElementById('openApp').href = android
+    ? 'intent://join?room=' + r + '#Intent;scheme=shotgun;package=tw.speedcam.app;end'
+    : 'shotgun://join?room=' + r;
+  document.getElementById('copy').onclick = function () {
+    var b = this; (navigator.clipboard ? navigator.clipboard.writeText(r) : Promise.reject()).then(function () { b.textContent = '已複製 ' + r; }, function () { b.textContent = r; });
+  };
 </script>
 </body>
 </html>
