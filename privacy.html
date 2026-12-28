@@ -40,6 +40,9 @@ nav{max-width:640px;margin:0 auto 12px}
   <h2>推薦朋友（選用）</h2>
   <p>你在點數頁使用「推薦朋友」（查看推薦碼或輸入朋友的推薦碼）後，我們的伺服器（Cloudflare）會保存：由這支手機的代碼換算出來的編號（雜湊值）、你的推薦碼、你輸入的推薦碼、開始使用 App 的時間，以及有沒有領過點數。用途是確認每支手機只領一次，不含你的姓名、位置或行程，也不用於廣告。iPhone 的手機代碼是隨機產生、存在這支手機的鑰匙圈；Android 的是由系統裝置代碼換算的雜湊值；刪除 App 後仍可辨識，避免重複領取。想刪除這些資料，請寫信給我們並附上你的推薦碼。</p>
 
+  <h2>意見回饋與合作聯絡（選用）</h2>
+  <p>你在「更多 › 意見與合作」按下送出後，我們的伺服器（Cloudflare）會保存：你寫的內容、你自己留的聯絡方式（Email 或電話；意見回饋可以不留）、App 版本、手機系統版本和送出時間。只用來處理問題和回覆你，不會附上你的位置和行程，也不會提供給別人。想刪除可以寫信告訴我們。</p>
+
   <h2>麥克風、相機與相簿</h2>
   <p>「提醒錄音」和「到點錄音」會用麥克風錄你自己的提醒語音，錄音只存在這支手機裡。「啟動音效」可以選你手機裡的音檔，App 只取開頭幾秒存在這支手機，不會上傳。「地圖貼圖」可以拍一張照片或從相簿選圖片／GIF，去背和調整都在手機上做，圖片只存在這支手機，不會上傳。「匯出影片」做好的回放影片也只在手機裡，只有你按「分享」或「存到相簿」時才會交給你選的 App 或相簿。</p>
 
@@ -48,12 +51,13 @@ nav{max-width:640px;margin:0 auto 12px}
   <p>如果你自己開啟了 iPhone 的 iCloud 備份，Apple 可能會把這些資料一起備份到你的 iCloud，我們看不到。Android 版已關閉系統備份。</p>
 
   <h2>連線到的服務</h2>
-  <p>以下連線不包含你的個人資料（位置分享、好友、上車、出任務、通知和推薦朋友除外，見上方），但和所有網路連線一樣，對方伺服器會看到你的 IP 位址：</p>
+  <p>以下連線不包含你的個人資料（位置分享、好友、上車、出任務、通知、推薦朋友和意見回饋除外，見上方），但和所有網路連線一樣，對方伺服器會看到你的 IP 位址：</p>
   <ul>
     <li><a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心</a>：台灣地圖底圖圖磚。</li>
     <li>Shotgun 地圖圖資伺服器（Cloudflare，shotgun-map.cyanarts-site.workers.dev）：電子地圖的圖資檔。只會要求你看到的那一塊地圖，不附帶帳號或裝置代碼；看過的地圖會存在手機裡，最多約 260 塊。</li>
     <li><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a>：地圖移到台灣以外時的底圖圖磚。</li>
     <li>我們的伺服器（Cloudflare，speedcam-share.cyanarts-site.workers.dev）：位置分享、上車、出任務的房間連線；好友在線狀態與通知；推薦朋友；App 打開時查有沒有新版本和公告（不會傳送你的資料）；下載中油最新油價（不會傳送你的資料）；停車查詢時傳送你選的縣市，回傳該縣市路邊停車格的即時空位（資料來自交通部 TDX）。</li>
+    <li>意見回饋伺服器（Cloudflare，shotgun-feedback.cyanarts-site.workers.dev）：只有你在「意見與合作」按下送出時才會連線。</li>
     <li><a href="https://www.freeway.gov.tw/" target="_blank" rel="noopener">交通部高速公路局</a>：你點開國道監視器時，手機直接連到高速公路局的影像伺服器播放畫面；直連沒有畫面時，改由我們的伺服器轉送同一支監視器的影像（只傳送監視器編號，不存檔）。兩種方式都不會傳送你的位置。</li>
     <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Google Firebase Cloud Messaging</a>：送通知用；你允許通知後才會登記。</li>
     <li><a href="https://admob.google.com/" target="_blank" rel="noopener">Google AdMob</a>：廣告，見上方說明。</li>
@@ -69,6 +73,7 @@ nav{max-width:640px;margin:0 auto 12px}
   <h2>資料來源與授權</h2>
   <ul>
     <li>測速點：政府資料開放平臺・內政部警政署「<a href="https://data.gov.tw/dataset/7320" target="_blank" rel="noopener">測速執法設置點</a>」（政府資料開放授權條款第 1 版）。只有固定式測速，流動測速不在內；實際以現場標示為準。</li>
+    <li>測速取締牌子：政府資料開放平臺・交通部公路局「<a href="https://data.gov.tw/dataset/169929" target="_blank" rel="noopener">省道測速取締圖資</a>」（政府資料開放授權條款第 1 版）</li>
     <li>過路費與油錢預估：交通部高速公路局「國道計費門架座標及里程牌價表」、經濟部能源署「車型耗能證明核發資料」（政府資料開放授權條款第 1 版）、台灣中油牌價。僅供參考，實際以遠通電收帳單與加油金額為準。</li>
     <li>國道監視器：交通部高速公路局「<a href="https://tisvcloud.freeway.gov.tw/" target="_blank" rel="noopener">交通資料庫</a>」。畫面可能延遲或中斷，僅供參考。</li>
     <li>停車：交通部 <a href="https://tdx.transportdata.tw/" target="_blank" rel="noopener">TDX 運輸資料流通服務</a>。</li>
